@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+
+# Temporary files
+*.tmp
+
+# Large model files
+*.model
+*.bin
+*.gguf
+
+# Secrets
+.env
+
+# Generated experiment outputs
+data/processed/
+data/*_results.csv
+data/*_metrics.csv
+data/*_comparison.csv
+data/semantic_results_*.csv
