@@ -87,3 +87,31 @@ The prompt modification did not produce a noticeable improvement in the tested c
 ### Conclusion
 
 Prompt tightening alone was insufficient to reliably improve answer accuracy in these test cases. The results suggest that generation errors cannot necessarily be resolved through prompt instructions alone, even when the correct information is present in the retrieved context.
+
+
+
+---
+
+## Controlled Prompt Comparison
+
+A systematic comparison between the original prompt and the stricter prompt was conducted using three questions. The retrieval method, retrieved chunks (top 5), chunk size, and LLM remained unchanged. Only the prompt was varied.
+
+### Results
+
+| Question | Original Prompt | Strict Prompt |
+|---|---|---|
+| Requirements for repeating an examination | Incorrectly focuses on thesis repetition and includes unrelated recognition rules. | Still focuses on thesis repetition, but removes some irrelevant content. |
+| Number of permitted examination attempts | Incorrectly claims a three-attempt limit and introduces unsupported exceptions. | Gives incorrect repetition rules and introduces unsupported deadlines. |
+| Conditions for passing an examination | Correct answer based on § 13 Abs. 1. | Correct answer, but without explicitly citing the subsection. |
+
+### Findings
+
+The strict prompt reduced some irrelevant content in the first question but did not resolve the underlying retrieval-context interpretation problem.
+
+For the second question, neither prompt produced a correct answer. Both generated unsupported information, although the specific hallucinated claims differed.
+
+For the third question, both prompts produced a correct answer.
+
+### Conclusion
+
+The stricter prompt did not consistently improve factual correctness across the three questions. It showed a limited improvement in answer focus for one question, but the results indicate that prompt engineering alone is insufficient to reliably prevent hallucinations or subsection-selection errors.
