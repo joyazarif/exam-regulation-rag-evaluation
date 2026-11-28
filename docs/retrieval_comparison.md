@@ -60,3 +60,39 @@ The reconstructed evaluator reproduced the previously recorded lexical evaluatio
 The retrieval method is classified as lexical word-overlap retrieval rather than BM25, since the implemented scoring mechanism is based on word overlap counts and does not implement the BM25 algorithm.
 
 The evaluation metrics were saved to data/evaluation_metrics.csv, and per-query results were saved to data/lexical_evaluation_results.csv.
+
+
+
+---
+
+## BM25 Retrieval Evaluation
+
+BM25 was evaluated using the same 500-word chunks, ground-truth labels, and evaluation metrics as the previous retrieval experiments.
+
+### Results
+
+| Metric | Lexical | Semantic | BM25 |
+|---|---:|---:|---:|
+| Precision@1 | 0.3684 | 0.1316 | 0.3750 |
+| Recall@1 | 0.3553 | 0.1053 | 0.3500 |
+| Precision@3 | 0.2281 | 0.1053 | 0.2333 |
+| Recall@3 | 0.6184 | 0.2763 | 0.6375 |
+| Precision@5 | 0.1526 | 0.0789 | 0.1550 |
+| Recall@5 | 0.6842 | 0.3553 | 0.7125 |
+| Precision@10 | 0.0895 | 0.0632 | 0.0900 |
+| Recall@10 | 0.8158 | 0.5921 | 0.8250 |
+| MRR | 0.5402 | 0.2763 | 0.5527 |
+
+### Findings
+
+BM25 achieved the highest overall retrieval performance among the three evaluated methods.
+
+It slightly outperformed the lexical baseline across most metrics, including Precision@1, Recall@3, Recall@5, Recall@10, and MRR. It also achieved the highest Precision@3, Precision@5, and Precision@10.
+
+Compared with semantic retrieval, BM25 performed substantially better across all evaluated metrics.
+
+### Conclusion
+
+BM25 was the best-performing retrieval method in this experiment. The results suggest that lexical retrieval based on BM25 is particularly effective for retrieving relevant passages from this examination regulation document.
+
+Although the performance improvement over the simple lexical baseline was relatively modest, BM25 consistently performed better on most metrics. Semantic retrieval performed considerably worse in this dataset and experimental setup.
