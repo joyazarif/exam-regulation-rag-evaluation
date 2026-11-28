@@ -115,3 +115,34 @@ For the third question, both prompts produced a correct answer.
 ### Conclusion
 
 The stricter prompt did not consistently improve factual correctness across the three questions. It showed a limited improvement in answer focus for one question, but the results indicate that prompt engineering alone is insufficient to reliably prevent hallucinations or subsection-selection errors.
+
+
+
+---
+
+## BM25 Retrieval and Generation Test
+
+A qualitative test was conducted using BM25 retrieval with the same 500-word chunks and top-k value of 5.
+
+**Question:** Wie oft darf eine Prüfungsleistung wiederholt werden?
+
+### Retrieval Results
+
+The relevant passage (§ 14(1)) was retrieved in chunk 10 at rank 2. However, chunk 21, which contained irrelevant information about the master's thesis, ranked first.
+
+### Generated Answer
+
+The model failed to answer the question correctly. It referred to unrelated provisions about thesis registration deadlines and introduced unsupported conclusions.
+
+### Result
+
+Unsuccessful. BM25 retrieved the relevant passage within the top 5 results, but ranked irrelevant content first. The generation stage also failed to correctly interpret the retrieved information and produced unsupported claims.
+
+### Findings
+
+This test illustrates two separate issues:
+
+- **Retrieval issue:** The relevant chunk was retrieved, but it was not ranked first.
+- **Generation issue:** The model failed to extract the correct repetition rule despite having access to the relevant passage.
+
+This single qualitative test does not establish BM25's overall performance, but it highlights the importance of evaluating retrieval ranking and answer generation separately.
