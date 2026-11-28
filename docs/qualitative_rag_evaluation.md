@@ -62,3 +62,28 @@ The observed errors included:
 The qualitative evaluation indicates that retrieval quality and generation quality must be evaluated separately.
 
 A RAG system may retrieve the relevant information while still generating an incorrect answer. This is particularly problematic when working with legal or regulatory documents, where precise interpretation of subsections and numerical rules is essential.
+
+
+## Prompt Engineering Experiment
+
+A stricter German prompt was introduced to test whether improved instructions could reduce generation errors. The prompt emphasized precise subsection interpretation, exact reproduction of numerical rules, exclusion of unsupported information, and abstention when the context was insufficient.
+
+The retrieval method, chunk size, top-k value, and LLM remained unchanged to isolate the effect of prompt modification.
+
+### Results
+
+**Test 2: Requirements for repeating an examination**
+
+The model continued to focus on the repetition of bachelor's and master's theses and included an unrelated recognition rule. The stricter prompt did not resolve the subsection-selection problem.
+
+**Test 3: Number of permitted examination attempts**
+
+The model incorrectly attributed the repetition rule to § 14(2) rather than § 14(1) and introduced unsupported additional claims. The stricter prompt did not prevent the factual error.
+
+### Findings
+
+The prompt modification did not produce a noticeable improvement in the tested cases. The model continued to misinterpret subsections and introduce unsupported information despite explicit instructions to avoid these errors.
+
+### Conclusion
+
+Prompt tightening alone was insufficient to reliably improve answer accuracy in these test cases. The results suggest that generation errors cannot necessarily be resolved through prompt instructions alone, even when the correct information is present in the retrieved context.
