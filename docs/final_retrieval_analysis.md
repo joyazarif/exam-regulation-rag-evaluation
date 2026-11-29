@@ -88,3 +88,30 @@ Recall@2 was higher than Recall@1, indicating that retrieving a second chunk inc
 The results suggest that retrieving two chunks provides a trade-off between retrieving relevant information and limiting less relevant context.
 
 These metrics evaluate retrieval performance only. They do not assess the factual accuracy, completeness, or quality of the generated answers.
+
+
+
+## Answer Quality Evaluation
+
+The final RAG pipeline was evaluated on 40 queries using a manual answer-quality assessment. Each answer was assessed for correctness, faithfulness to the retrieved context, completeness, and hallucination.
+
+### Results
+
+| Metric | Score |
+|---|---:|
+| Average Correctness | 2.350 / 3 |
+| Average Faithfulness | 2.375 / 3 |
+| Average Completeness | 2.350 / 3 |
+| Hallucination Rate | 15.0% |
+
+### Analysis
+
+The generated answers achieved average scores of 2.35 for correctness and completeness and 2.375 for faithfulness on a three-point scale. These results suggest that the system generally produced relevant and reasonably grounded answers, although some answers contained inaccuracies or omitted important information.
+
+The hallucination rate was 15%, meaning that 6 of the 40 evaluated answers were marked as containing hallucinations.
+
+### Limitations
+
+The answer-quality evaluation was based on manually assigned scores. The results therefore depend on the consistency and reliability of the evaluation judgments.
+
+The evaluation was conducted on a single document and a dataset of 40 queries. Consequently, the results should not be interpreted as generalizable performance across different documents or domains.

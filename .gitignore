@@ -29,3 +29,5 @@ data/*_results.csv
 data/*_metrics.csv
 data/*_comparison.csv
 data/semantic_results_*.csv
+data/answer_quality_evaluation.csv
+data/rag_bm25_answers.csv
