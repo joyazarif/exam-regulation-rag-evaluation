@@ -69,3 +69,22 @@ The results reflect the specific evaluation dataset, document, chunking strategy
 The differences between BM25 and the lexical baseline are relatively small. Therefore, the results should not be interpreted as evidence that BM25 is universally superior.
 
 The evaluation focuses on retrieval performance and does not, by itself, establish the quality or factual accuracy of generated answers.
+
+
+
+## Final RAG Retrieval Evaluation
+
+The final BM25-based RAG pipeline was evaluated using the 40-query evaluation dataset. The pipeline retrieved two chunks per query.
+
+| Metric | Score |
+|---|---:|
+| Recall@1 | 0.3500 |
+| Recall@2 | 0.5625 |
+| Precision@1 | 0.3750 |
+| Precision@2 | 0.3125 |
+
+Recall@2 was higher than Recall@1, indicating that retrieving a second chunk increased the proportion of relevant chunks retrieved. Precision decreased at the second retrieval position, indicating that the additional retrieval results were not consistently relevant.
+
+The results suggest that retrieving two chunks provides a trade-off between retrieving relevant information and limiting less relevant context.
+
+These metrics evaluate retrieval performance only. They do not assess the factual accuracy, completeness, or quality of the generated answers.
